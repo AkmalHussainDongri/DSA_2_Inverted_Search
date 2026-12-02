@@ -35,18 +35,29 @@ typedef struct main_node
     Sub_node *sub_link;
 }Main_node;
 
+// For hash.c
+int hash_index(char ch); 
 
-int hash_index(char ch);       // For hash.c
 // For validate.c
-int validate_argc(int argc, char *argv[], File_node **head);
+int has_txt_extn(const char *name);
+int validate_args(int argc, char *argv[], File_node **head);
 int insert_file(File_node **head, const char *name);
 int file_in_list(File_node *head, const char *name);
 void print_files(File_node *head);
 void free_files(File_node **head);
 
+//For Create_db.c
 int create_database(File_node *file_head, Main_node *table[]);
 void free_database(Main_node *table[]);
+int database_empty(Main_node *table[]);
 
+//For Display.c
 void display_database(Main_node *table[]);
+
+//For Search.c
+int search_database(Main_node *table[], const char *word);
+
+//For Save.c
+int save_database(Main_node *table[], const char *file_name);
 
 #endif

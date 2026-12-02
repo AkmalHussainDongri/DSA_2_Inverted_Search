@@ -18,7 +18,7 @@ static int insert_word(Main_node *table[], const char *word, const char * file_n
     int idx = hash_index(word[0]);           // word[0] is needed coz we need the first character to store it in the hash index
     Main_node *cur = table[idx], *prev = NULL;
 
-    while(cur != NULL && strcmp(cur->word, word) != 0)                           // To Search the bucket for the word , remembering prev node
+    while(cur != NULL && strcmp(cur->word, word) != 0)       // To Search the bucket for the word already present or not, remembering prev node
     {
         prev = cur;
         cur = cur->next;
@@ -41,14 +41,10 @@ static int insert_word(Main_node *table[], const char *word, const char * file_n
         new_main->sub_link = new_sub;
         new_main->next = NULL;
 
-        if(prev == NULL)         // Empty Bucket
-        {
+        if(prev == NULL)                         // Empty Bucket
             table[idx] = new_main;
-        }
         else
-        {
-            prev->next = new_main;              // Attach at the end of the main
-        }
+            prev->next = new_main;              // Attach at the end of the main node list
 
         return SUCCESS;
 
@@ -83,22 +79,22 @@ static int insert_word(Main_node *table[], const char *word, const char * file_n
 
 int create_database(File_node *file_head, Main_node *table[])
 {
-    char word[WORD_SIZE];
+    char word[WORD_SIZE];    // Temporary buffer to store the word read from the file
     while(file_head != NULL)
     {
         FILE *fp = fopen(file_head->file_name, "r");
         if(fp == NULL)
         {
             printf("Cannot open the %s file, so Skipping\n",file_head->file_name);
-            file_head = file_head->next;
+            file_head = file_head->next;       // Move to next file in the list & continue process
             continue;
         }
 
-        while(fscanf(fp, "%49s", word) == 1)
+        while(fscanf(fp, "%49s", word) == 1)           // fscanf reads one word at a time from the file, 1 byte is reserved for null character
         {
             for (int  i = 0; word[i] != '\0'; i++)
             {
-                word[i] = tolower((unsigned char) word[i]);
+                word[i] = tolower((unsigned char) word[i]);   // Converted each character to lower case to avoid duplicates due to case sensitivity
             }
 
             if(insert_word(table, word, file_head->file_name) == FAILURE)
@@ -134,4 +130,14 @@ void free_database(Main_node *table[])
         }
         table[i] = NULL;
     }
+}
+
+int database_empty(Main_node *table[])
+{
+    for(int i = 0; i < TABLE_SIZE; i++)
+    {
+        if(table[i] != NULL)
+            return SUCCESS;        // Found a word, so it isn't empty
+    }
+    return FAILURE;    // Not found a word,so it's empty
 }

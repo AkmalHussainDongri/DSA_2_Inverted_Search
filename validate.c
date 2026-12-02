@@ -1,6 +1,6 @@
 #include "inverted.h"
 
-static int has_txt_extn(const char *name)
+int has_txt_extn(const char *name)
 {
     size_t len = strlen(name);
     return len > 4 && strcmp(name + len - 4, ".txt") == 0;           // Length must be greater than 4 AND the last 4 characters must be ".txt".
@@ -43,7 +43,7 @@ int insert_file(File_node **head, const char *name)
     return SUCCESS;
 }
 
-int validate_argc(int argc, char *argv[], File_node **head)
+int validate_args(int argc, char *argv[], File_node **head)
 {
     for(int i = 1; i < argc; i++)
     {
