@@ -47,6 +47,11 @@ int main(int argc, char *argv[])
                     printf("Database is already created\n");
                     break;
                 }
+                if(file_head == NULL)
+                {
+                    printf("No files are left to add, every file is already added in the database\n");
+                    break;
+                }
                 if (create_database(file_head, table) == FAILURE)
                 {
                     printf("Database creation failed\n");
@@ -82,7 +87,24 @@ int main(int argc, char *argv[])
                 break;
 
             case 4:
-                printf("Update will be added tomorrow\n");
+                if(!database_empty(table))
+                {
+                    printf("Update option is available only when the database is Empty\n");
+                    break;
+                }
+                printf("Enter the Saved Database file name(.txt): ");
+                if(scanf("%49s", fname) != 1)
+                {
+                    printf("Invalid Input!!\n");
+                    break;
+                }
+                if(!has_txt_extn(fname))
+                {
+                    printf("The File name must end with .txt\n");
+                    break;
+                }
+                if(update_database(table, &file_head, fname) == SUCCESS)
+                    printf("Database Updated Successfully\n");
                 break;
 
             case 5:

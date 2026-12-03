@@ -57,6 +57,9 @@ void display_database(Main_node *table[]);
 //For Search.c
 int search_database(Main_node *table[], const char *word);
 
+//For Update.c
+int update_database(Main_node *table[], File_node **file_head, const char *backup_name);
+
 //For Save.c
 int save_database(Main_node *table[], const char *file_name);
 
